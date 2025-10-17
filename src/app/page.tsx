@@ -251,8 +251,8 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 py-8">
           <div className="text-center text-gray-500">
             <p className="font-light">
-              &copy; 2025 ATS Resume Checker. Built with Next.js and Google
-              Gemini AI.
+              &copy; 2025 ATSReady. Built with &#9825; by{" "}
+              <a href="http://aayushraina.me">Aayush</a>
             </p>
           </div>
         </div>
