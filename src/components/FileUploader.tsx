@@ -12,13 +12,17 @@ import {
 
 interface FileUploaderProps {
   onFileSelect: (file: File) => void
+  onFileRemove?: () => void
   isProcessing: boolean
+  resetToken?: number
   className?: string
 }
 
 export function FileUploader({
   onFileSelect,
+  onFileRemove,
   isProcessing,
+  resetToken,
   className,
 }: FileUploaderProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
@@ -61,7 +65,7 @@ export function FileUploader({
       setSelectedFile(file)
       onFileSelect(file)
     },
-    [onFileSelect]
+    [onFileSelect],
   )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -77,9 +81,15 @@ export function FileUploader({
     disabled: isProcessing,
   })
 
+  React.useEffect(() => {
+    setSelectedFile(null)
+    setError(null)
+  }, [resetToken])
+
   const removeFile = () => {
     setSelectedFile(null)
     setError(null)
+    onFileRemove?.()
   }
 
   return (
@@ -88,40 +98,42 @@ export function FileUploader({
         <div
           {...getRootProps()}
           className={cn(
-            "border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors",
-            "hover:border-blue-400 hover:bg-blue-50",
-            isDragActive && "border-blue-500 bg-blue-50",
+            "border-0 rounded-lg p-4 md:p-8 text-center cursor-pointer transition-colors",
+            "hover:bg-blue-50",
+            isDragActive && "bg-blue-50",
             isProcessing && "opacity-50 cursor-not-allowed",
-            error && "border-red-300 bg-red-50"
+            error && "bg-red-50",
           )}
         >
           <input {...getInputProps()} />
-          <div className="flex flex-col items-center space-y-4">
+          <div className="flex flex-col items-center space-y-2 md:space-y-4">
             <Upload
               className={cn(
-                "w-12 h-12",
+                "w-8 md:w-12 h-8 md:h-12",
                 isDragActive ? "text-blue-500" : "text-gray-400",
-                error && "text-red-400"
+                error && "text-red-400",
               )}
             />
             <div>
-              <p className="text-lg font-medium text-gray-700">
+              <p className="text-base md:text-lg font-medium text-gray-700">
                 {isDragActive ? "Drop your resume here" : "Upload your resume"}
               </p>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-xs md:text-sm text-gray-500 mt-1">
                 Drag & drop or click to select • PDF, DOC, DOCX • Max 5MB
               </p>
             </div>
           </div>
         </div>
       ) : (
-        <div className="border rounded-lg p-4 bg-green-50 border-green-200">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <FileText className="w-8 h-8 text-green-600" />
-              <div>
-                <p className="font-medium text-gray-900">{selectedFile.name}</p>
-                <p className="text-sm text-gray-500">
+        <div className="rounded-lg p-3 md:p-4 bg-green-50">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-0">
+            <div className="flex items-center space-x-2 md:space-x-3">
+              <FileText className="w-6 md:w-8 h-6 md:h-8 text-green-600 flex-shrink-0" />
+              <div className="min-w-0">
+                <p className="font-medium text-sm md:text-base text-gray-900 truncate">
+                  {selectedFile.name}
+                </p>
+                <p className="text-xs md:text-sm text-gray-500">
                   {formatFileSize(selectedFile.size)}
                 </p>
               </div>
@@ -129,10 +141,10 @@ export function FileUploader({
             {!isProcessing && (
               <button
                 onClick={removeFile}
-                className="p-1 hover:bg-red-100 rounded-full transition-colors"
+                className="p-1 hover:bg-red-100 rounded-full transition-colors flex-shrink-0"
                 aria-label="Remove file"
               >
-                <X className="w-5 h-5 text-gray-500 hover:text-red-500" />
+                <X className="w-4 md:w-5 h-4 md:h-5 text-gray-500 hover:text-red-500" />
               </button>
             )}
           </div>
@@ -140,9 +152,9 @@ export function FileUploader({
       )}
 
       {error && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center space-x-2">
-          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
-          <p className="text-sm text-red-700">{error}</p>
+        <div className="mt-2 md:mt-4 p-2 md:p-3 bg-red-50 border border-red-200 rounded-lg flex items-start space-x-2">
+          <AlertCircle className="w-4 md:w-5 h-4 md:h-5 text-red-500 flex-shrink-0 mt-0.5" />
+          <p className="text-xs md:text-sm text-red-700">{error}</p>
         </div>
       )}
     </div>

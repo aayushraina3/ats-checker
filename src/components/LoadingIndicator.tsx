@@ -14,15 +14,15 @@ export function LoadingIndicator({ state, className }: LoadingIndicatorProps) {
   const getStageIcon = (stage: ProcessingState["stage"]) => {
     switch (stage) {
       case "uploading":
-        return <FileText className="w-6 h-6" />
+        return <FileText className="w-5 md:w-6 h-5 md:h-6" />
       case "extracting":
-        return <FileText className="w-6 h-6" />
+        return <FileText className="w-5 md:w-6 h-5 md:h-6" />
       case "analyzing":
-        return <Brain className="w-6 h-6" />
+        return <Brain className="w-5 md:w-6 h-5 md:h-6" />
       case "complete":
-        return <CheckCircle className="w-6 h-6 text-green-500" />
+        return <CheckCircle className="w-5 md:w-6 h-5 md:h-6 text-green-500" />
       default:
-        return <Loader2 className="w-6 h-6 animate-spin" />
+        return <Loader2 className="w-5 md:w-6 h-5 md:h-6 animate-spin" />
     }
   }
 
@@ -53,8 +53,8 @@ export function LoadingIndicator({ state, className }: LoadingIndicatorProps) {
 
   return (
     <div className={cn("w-full max-w-md mx-auto", className)}>
-      <div className="bg-white rounded-lg border shadow-sm p-6">
-        <div className="flex items-center space-x-4">
+      <div className="bg-white rounded-lg shadow-sm p-3 md:p-6">
+        <div className="flex items-center space-x-2 md:space-x-4">
           <div
             className={cn(
               "flex-shrink-0",
@@ -62,12 +62,14 @@ export function LoadingIndicator({ state, className }: LoadingIndicatorProps) {
               state.stage === "complete" && "text-green-500",
               state.stage !== "error" &&
                 state.stage !== "complete" &&
-                "text-blue-500"
+                "text-blue-500",
             )}
           >
             {state.stage === "error" ? (
-              <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
-                <span className="text-red-500 text-sm font-bold">!</span>
+              <div className="w-5 md:w-6 h-5 md:h-6 rounded-full bg-red-100 flex items-center justify-center">
+                <span className="text-red-500 text-xs md:text-sm font-bold">
+                  !
+                </span>
               </div>
             ) : (
               getStageIcon(state.stage)
@@ -77,22 +79,24 @@ export function LoadingIndicator({ state, className }: LoadingIndicatorProps) {
           <div className="flex-1 min-w-0">
             <p
               className={cn(
-                "font-medium",
-                state.stage === "error" ? "text-red-700" : "text-gray-900"
+                "font-medium text-sm md:text-base",
+                state.stage === "error" ? "text-red-700" : "text-gray-900",
               )}
             >
               {getStageText(state.stage)}
             </p>
 
             {state.message && (
-              <p className="text-sm text-gray-500 mt-1">{state.message}</p>
+              <p className="text-xs md:text-sm text-gray-500 mt-1">
+                {state.message}
+              </p>
             )}
           </div>
         </div>
 
         {state.isProcessing && state.stage !== "error" && (
-          <div className="mt-4">
-            <div className="flex justify-between text-sm text-gray-600 mb-1">
+          <div className="mt-3 md:mt-4">
+            <div className="flex justify-between text-xs md:text-sm text-gray-600 mb-1">
               <span>Progress</span>
               <span>{state.progress}%</span>
             </div>

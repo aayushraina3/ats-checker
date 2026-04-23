@@ -1,32 +1,39 @@
-import { GeminiService } from "./geminiService"
 import { processUploadedFile } from "./fileProcessor"
 import { ATSAnalysisResult, UploadedFile } from "@/types"
 
 export class ATSAnalyzer {
-  static async analyzeResumeFile(file: File): Promise<ATSAnalysisResult> {
+  static async analyzeResumeFile(
+    file: File,
+    jobDescription: string,
+  ): Promise<ATSAnalysisResult> {
     try {
       // Process the uploaded file
       const uploadedFile: UploadedFile = await processUploadedFile(file)
 
-      // Analyze with Gemini AI
-      const geminiResult = await GeminiService.analyzeResume(
-        uploadedFile.content
-      )
-
-      // Convert to our internal format
-      const analysisResult: ATSAnalysisResult = {
-        overallScore: geminiResult.overallScore,
-        scoreBreakdown: geminiResult.scoreBreakdown,
-        checklist: geminiResult.checklist,
-        generalRecommendations: geminiResult.generalRecommendations,
-        strengths: geminiResult.strengths,
-        weaknesses: geminiResult.weaknesses,
-        estimatedATSRating: geminiResult.estimatedATSRating,
+      // This helper is retained for compatibility, but Puter analysis runs client-side.
+      return {
+        overallScore: 0,
+        scoreBreakdown: {
+          formatting: 0,
+          keywords: 0,
+          content: 0,
+          structure: 0,
+        },
+        metrics: [
+          {
+            id: "client_only_analysis",
+            title: "Client-side AI Analysis Required",
+            category: "System",
+            summary: `Extracted ${uploadedFile.content.length} characters from CV for a ${jobDescription.length}-character job description.`,
+            matchPercentage: 0,
+            importance: "high",
+            suggestion:
+              "Run analysis from the homepage where Puter API is available in the browser.",
+          },
+        ],
+        estimatedATSRating: "Poor",
       }
-
-      return analysisResult
-    } catch (error) {
-      console.error("Error in ATS analysis:", error)
+    } catch {
       throw new Error("Failed to analyze resume. Please try again.")
     }
   }

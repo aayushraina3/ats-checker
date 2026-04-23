@@ -1,11 +1,11 @@
-export interface ATSChecklistItem {
+export interface ATSMetricResult {
   id: string
+  title: string
   category: string
-  criterion: string
-  passed: boolean
+  summary: string
+  matchPercentage: number
   importance: "high" | "medium" | "low"
-  description: string
-  suggestion?: string
+  suggestion: string
 }
 
 export interface ATSAnalysisResult {
@@ -16,10 +16,7 @@ export interface ATSAnalysisResult {
     content: number
     structure: number
   }
-  checklist: ATSChecklistItem[]
-  generalRecommendations: string[]
-  strengths: string[]
-  weaknesses: string[]
+  metrics: ATSMetricResult[]
   estimatedATSRating: "Excellent" | "Good" | "Fair" | "Poor"
 }
 
@@ -36,7 +33,7 @@ export interface ProcessingState {
   message: string
 }
 
-export interface GeminiResponse {
+export interface LLMResponse {
   overallScore: number
   scoreBreakdown: {
     formatting: number
@@ -44,9 +41,6 @@ export interface GeminiResponse {
     content: number
     structure: number
   }
-  checklist: ATSChecklistItem[]
-  generalRecommendations: string[]
-  strengths: string[]
-  weaknesses: string[]
+  metrics: ATSMetricResult[]
   estimatedATSRating: "Excellent" | "Good" | "Fair" | "Poor"
 }

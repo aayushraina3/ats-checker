@@ -2,7 +2,6 @@
 
 import React from "react"
 import { ATSAnalysisResult } from "@/types"
-import { ATSAnalyzer } from "@/lib/atsAnalyzer"
 import { cn } from "@/lib/utils"
 
 interface ScoreDisplayProps {
@@ -11,7 +10,7 @@ interface ScoreDisplayProps {
 }
 
 export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
-  const scoreCategory = ATSAnalyzer.getScoreCategory(result.overallScore)
+  const scoreCategory = getScoreCategory(result.overallScore)
 
   const getScoreColor = (score: number) => {
     if (score >= 90) return "text-green-600"
@@ -28,28 +27,35 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
   }
 
   return (
-    <div className={cn("bg-white rounded-lg border shadow-sm p-6", className)}>
-      <div className="text-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+    <div className={cn("bg-white rounded-lg shadow-sm p-3 md:p-6", className)}>
+      <div className="text-center mb-4 md:mb-6">
+        <h2 className="text-lg md:text-2xl font-bold text-gray-900 mb-2">
           ATS Compatibility Score
         </h2>
         <div
           className={cn(
-            "text-6xl font-bold mb-2",
-            getScoreColor(result.overallScore)
+            "text-4xl md:text-6xl font-bold mb-2",
+            getScoreColor(result.overallScore),
           )}
         >
           {result.overallScore}%
         </div>
-        <div className={cn("text-lg font-medium mb-1", scoreCategory.color)}>
+        <div
+          className={cn(
+            "text-base md:text-lg font-medium mb-1",
+            scoreCategory.color,
+          )}
+        >
           {scoreCategory.category}
         </div>
-        <p className="text-sm text-gray-600">{scoreCategory.description}</p>
+        <p className="text-xs md:text-sm text-gray-600">
+          {scoreCategory.description}
+        </p>
       </div>
 
       {/* Overall Progress Bar */}
-      <div className="mb-6">
-        <div className="flex justify-between text-sm text-gray-600 mb-2">
+      <div className="mb-4 md:mb-6">
+        <div className="flex justify-between text-xs md:text-sm text-gray-600 mb-2">
           <span>Overall Compatibility</span>
           <span>{result.overallScore}%</span>
         </div>
@@ -57,7 +63,7 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
           <div
             className={cn(
               "h-3 rounded-full transition-all duration-500 ease-out",
-              getProgressColor(result.overallScore)
+              getProgressColor(result.overallScore),
             )}
             style={{ width: `${result.overallScore}%` }}
           />
@@ -65,28 +71,28 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
       </div>
 
       {/* Score Breakdown */}
-      <div className="space-y-4">
-        <h3 className="font-semibold text-gray-900">Score Breakdown</h3>
+      <div className="space-y-3 md:space-y-4">
+        <h3 className="font-semibold text-sm md:text-base text-gray-900">
+          Score Breakdown
+        </h3>
 
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">
-              Formatting
-            </span>
-            <div className="flex items-center space-x-2">
-              <div className="w-24 bg-gray-200 rounded-full h-2">
+        <div className="space-y-2 md:space-y-3">
+          <div className="flex items-center justify-between text-xs md:text-sm">
+            <span className="font-medium text-gray-700">Formatting</span>
+            <div className="flex items-center space-x-1 md:space-x-2">
+              <div className="w-16 md:w-24 bg-gray-200 rounded-full h-2">
                 <div
                   className={cn(
                     "h-2 rounded-full transition-all duration-300",
-                    getProgressColor(result.scoreBreakdown.formatting)
+                    getProgressColor(result.scoreBreakdown.formatting),
                   )}
                   style={{ width: `${result.scoreBreakdown.formatting}%` }}
                 />
               </div>
               <span
                 className={cn(
-                  "text-sm font-medium w-10 text-right",
-                  getScoreColor(result.scoreBreakdown.formatting)
+                  "text-xs md:text-sm font-medium w-8 md:w-10 text-right",
+                  getScoreColor(result.scoreBreakdown.formatting),
                 )}
               >
                 {result.scoreBreakdown.formatting}%
@@ -94,22 +100,22 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Keywords</span>
-            <div className="flex items-center space-x-2">
-              <div className="w-24 bg-gray-200 rounded-full h-2">
+          <div className="flex items-center justify-between text-xs md:text-sm">
+            <span className="font-medium text-gray-700">Keywords</span>
+            <div className="flex items-center space-x-1 md:space-x-2">
+              <div className="w-16 md:w-24 bg-gray-200 rounded-full h-2">
                 <div
                   className={cn(
                     "h-2 rounded-full transition-all duration-300",
-                    getProgressColor(result.scoreBreakdown.keywords)
+                    getProgressColor(result.scoreBreakdown.keywords),
                   )}
                   style={{ width: `${result.scoreBreakdown.keywords}%` }}
                 />
               </div>
               <span
                 className={cn(
-                  "text-sm font-medium w-10 text-right",
-                  getScoreColor(result.scoreBreakdown.keywords)
+                  "text-xs md:text-sm font-medium w-8 md:w-10 text-right",
+                  getScoreColor(result.scoreBreakdown.keywords),
                 )}
               >
                 {result.scoreBreakdown.keywords}%
@@ -117,22 +123,22 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Content</span>
-            <div className="flex items-center space-x-2">
-              <div className="w-24 bg-gray-200 rounded-full h-2">
+          <div className="flex items-center justify-between text-xs md:text-sm">
+            <span className="font-medium text-gray-700">Content</span>
+            <div className="flex items-center space-x-1 md:space-x-2">
+              <div className="w-16 md:w-24 bg-gray-200 rounded-full h-2">
                 <div
                   className={cn(
                     "h-2 rounded-full transition-all duration-300",
-                    getProgressColor(result.scoreBreakdown.content)
+                    getProgressColor(result.scoreBreakdown.content),
                   )}
                   style={{ width: `${result.scoreBreakdown.content}%` }}
                 />
               </div>
               <span
                 className={cn(
-                  "text-sm font-medium w-10 text-right",
-                  getScoreColor(result.scoreBreakdown.content)
+                  "text-xs md:text-sm font-medium w-8 md:w-10 text-right",
+                  getScoreColor(result.scoreBreakdown.content),
                 )}
               >
                 {result.scoreBreakdown.content}%
@@ -140,22 +146,22 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Structure</span>
-            <div className="flex items-center space-x-2">
-              <div className="w-24 bg-gray-200 rounded-full h-2">
+          <div className="flex items-center justify-between text-xs md:text-sm">
+            <span className="font-medium text-gray-700">Structure</span>
+            <div className="flex items-center space-x-1 md:space-x-2">
+              <div className="w-16 md:w-24 bg-gray-200 rounded-full h-2">
                 <div
                   className={cn(
                     "h-2 rounded-full transition-all duration-300",
-                    getProgressColor(result.scoreBreakdown.structure)
+                    getProgressColor(result.scoreBreakdown.structure),
                   )}
                   style={{ width: `${result.scoreBreakdown.structure}%` }}
                 />
               </div>
               <span
                 className={cn(
-                  "text-sm font-medium w-10 text-right",
-                  getScoreColor(result.scoreBreakdown.structure)
+                  "text-xs md:text-sm font-medium w-8 md:w-10 text-right",
+                  getScoreColor(result.scoreBreakdown.structure),
                 )}
               >
                 {result.scoreBreakdown.structure}%
@@ -166,4 +172,38 @@ export function ScoreDisplay({ result, className }: ScoreDisplayProps) {
       </div>
     </div>
   )
+}
+
+function getScoreCategory(score: number): {
+  category: "Excellent" | "Good" | "Fair" | "Poor"
+  color: string
+  description: string
+} {
+  if (score >= 90) {
+    return {
+      category: "Excellent",
+      color: "text-green-600",
+      description:
+        "Your CV is highly aligned with this role for ATS filtering.",
+    }
+  }
+  if (score >= 75) {
+    return {
+      category: "Good",
+      color: "text-blue-600",
+      description: "You are competitive, with a few improvements left.",
+    }
+  }
+  if (score >= 60) {
+    return {
+      category: "Fair",
+      color: "text-yellow-600",
+      description: "The role fit is partial; targeted edits will help.",
+    }
+  }
+  return {
+    category: "Poor",
+    color: "text-red-600",
+    description: "Major changes are needed for this specific role.",
+  }
 }

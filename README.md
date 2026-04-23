@@ -1,106 +1,78 @@
 # ATS Resume Checker
 
-A modern web application built with Next.js that analyzes resumes for ATS (Applicant Tracking System) compatibility using Google Gemini AI.
+A Next.js app that compares a CV against a job description and returns metric-level ATS compatibility feedback using Puter.js free LLMs.
 
 ## Features
 
-- **Resume Upload**: Drag-and-drop interface supporting PDF and DOCX files
-- **AI-Powered Analysis**: Uses Google Gemini AI to analyze ATS compatibility
-- **Detailed Scoring**: Provides compatibility score and detailed checklist
-- **Improvement Suggestions**: Offers specific recommendations for enhancement
-- **Real-time Processing**: Shows processing status with smooth animations
+- Paste a job description and upload a CV side by side
+- Analyze the CV against the job requirements in the browser
+- Show per-metric match percentages instead of a generic score only
+- Provide targeted suggestions for every metric
+- Support PDF and DOCX uploads with client-side text extraction
 
 ## Tech Stack
 
-- **Frontend**: Next.js 15 with TypeScript
-- **Styling**: Tailwind CSS
-- **AI Integration**: Google Gemini API
-- **File Processing**: PDF-parse, Mammoth
-- **UI Components**: Custom components with Lucide React icons
+- Next.js 15 with TypeScript
+- Tailwind CSS
+- Puter.js free LLM API
+- PDF text extraction with pdfjs-dist
+- DOCX text extraction with mammoth
 
 ## Getting Started
 
-1. Clone the repository
-2. Install dependencies:
+1. Install dependencies.
 
    ```bash
    npm install
    ```
 
-3. Set up environment variables:
-   Create a `.env.local` file and add your Google Gemini API key:
-
-   ```
-   GOOGLE_API_KEY=your_google_gemini_api_key_here
-   ```
-
-4. Run the development server:
+2. Start the development server.
 
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) with your browser
+3. Open [http://localhost:3000](http://localhost:3000).
 
-## How to Get Google Gemini API Key
+## How It Works
 
-1. Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Create a new API key
-3. Copy the key and add it to your `.env.local` file
+The homepage loads Puter.js from `https://js.puter.com/v2/` and calls `puter.ai.chat()` directly in the browser. No API key is required.
 
-## Deployment
+Workflow:
 
-This project is optimized for deployment on various platforms:
+1. Paste the job description.
+2. Upload the CV.
+3. Extract text from the CV in the browser.
+4. Send both texts to Puter for structured ATS analysis.
+5. Display metric-level match percentages and suggestions.
 
-### Deploy on Vercel (Recommended)
+## Environment Variables
 
-1. Push your code to a Git repository (GitHub, GitLab, or Bitbucket)
-2. Connect your repository to [Vercel](https://vercel.com)
-3. Set the environment variable:
-   - `GOOGLE_API_KEY`: Your Google Gemini API key
-4. Deploy with one click
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/ats-checker)
-
-### Deploy on Netlify
-
-1. Push your code to a Git repository
-2. Connect your repository to [Netlify](https://netlify.com)
-3. Set build command: `npm run build`
-4. Set publish directory: `.next`
-5. Add environment variable: `GOOGLE_API_KEY`
-
-### Deploy on Other Platforms
-
-For other platforms supporting Node.js:
-
-1. Set environment variables
-2. Run `npm install`
-3. Run `npm run build`
-4. Run `npm start`
-
-### Environment Variables for Production
-
-Required environment variables:
+No LLM environment variables are required. The app still supports the existing app config variables if you use them elsewhere:
 
 ```
-GOOGLE_API_KEY=your_google_gemini_api_key_here
 NEXT_PUBLIC_APP_NAME=ATS Resume Checker
 NEXT_PUBLIC_MAX_FILE_SIZE=5242880
 ```
 
-## ATS Compatibility Criteria
+## Deployment
 
-The application checks for:
+This project works on any platform that can serve a Next.js app.
 
-- Professional formatting and structure
-- Keyword optimization
-- Contact information completeness
-- Work experience clarity
-- Education details
-- Skills section organization
-- File format compatibility
-- Length and readability
+For Vercel or Netlify, deploy as a normal Next.js app. No Gemini key is needed.
+
+## Analysis Metrics
+
+The result page focuses on metrics such as:
+
+- Keyword alignment
+- Skill coverage
+- Experience relevance
+- Achievement impact
+- Role-specific tooling
+- Formatting readiness
+- Structure clarity
+- Education and certification fit
 
 ## License
 
